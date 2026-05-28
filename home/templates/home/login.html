@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block start %}
+<div class="form-group d-flex justify-content-center align-items-center shadow-lg vh-100">
+    <form method="POST" class="p-4 shadow-lg rounded bg-white w-25">
+        {% csrf_token %}
+            <h2> Login Page</h2>
+            <hr>
+            {%if messages %}
+                {%for message in messages%}
+                    <div class="alert alert-{{message.tags}}" role="alert">
+                        {{message}}
+                    </div>
+                {%endfor%}
+            {% endif %}
+            <label>username</label>
+            <input type="text" class="form-control" name="username"><br>
+            <label>Password</label>
+            <input type="password" name="password" class="form-control"><br>
+            <button type="submit" class="btn btn-primary">Login</button> <br>
+            <div class="d-flex align-items-center">
+                <small>Dont have account? <a href="/register">Create an account</a></small >
+            </div>
+    </form>
+</div>
+
+{% endblock%}
